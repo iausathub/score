@@ -19,6 +19,31 @@ def _satchecker_data(**overrides):
 @pytest.mark.django_db
 def test_process_upload_valid_data(mocker):
     mocker.patch("celery_progress.backend.ProgressRecorder.set_progress")
+
+    # Mock SatChecker so the test is hermetic: the real add_additional_data
+    # makes live HTTP calls whose responses are not idempotent across calls,
+    # which made the re-upload assertions flaky in CI.
+    mock_satchecker_data = mocker.Mock()
+    mock_satchecker_data.alt_deg = 45.0
+    mock_satchecker_data.illuminated = True
+    mock_satchecker_data.phase_angle = 15.0
+    mock_satchecker_data.range_to_sat = 500.0
+    mock_satchecker_data.range_rate = 0.1
+    mock_satchecker_data.sat_ra_deg = 180.0
+    mock_satchecker_data.sat_dec_deg = 45.0
+    mock_satchecker_data.ddec_deg_s = 0.01
+    mock_satchecker_data.dra_cosdec_deg_s = 0.02
+    mock_satchecker_data.az_deg = 270.0
+    mock_satchecker_data.satellite_name = "ACS 3"
+    mock_satchecker_data.intl_designator = "2024-001A"
+    mock_satchecker_data.sat_altitude_km = 400.0
+    mock_satchecker_data.solar_elevation_deg = -10.0
+    mock_satchecker_data.solar_azimuth_deg = 180.0
+
+    mocker.patch(
+        "repository.tasks.add_additional_data", return_value=mock_satchecker_data
+    )
+
     data = [
         [
             "ACS 3",
