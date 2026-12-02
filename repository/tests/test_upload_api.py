@@ -1,6 +1,6 @@
 import os
 import uuid
-from datetime import timezone as dt_timezone
+from datetime import UTC
 
 import pytest
 from django.utils import timezone
@@ -222,7 +222,7 @@ def test_process_upload_api_success_task(mocker):
     mock_satchecker.solar_azimuth_deg = 180.0
     mocker.patch("repository.tasks.add_additional_data", return_value=mock_satchecker)
 
-    obs_time = timezone.datetime(2024, 1, 1, 0, 0, 0, tzinfo=dt_timezone.utc)
+    obs_time = timezone.datetime(2024, 1, 1, 0, 0, 0, tzinfo=UTC)
 
     # Completed, with accepted observation
     observations_data = [
@@ -297,7 +297,7 @@ def test_process_upload_api_rejected_task(mocker):
         return_value="Satellite below horizon at this time and location",
     )
 
-    obs_time = timezone.datetime(2024, 1, 1, 0, 0, 0, tzinfo=dt_timezone.utc)
+    obs_time = timezone.datetime(2024, 1, 1, 0, 0, 0, tzinfo=UTC)
 
     # Rejected observation
     observations_data = [
@@ -382,7 +382,7 @@ def test_process_upload_api_null_email_task(mocker):
     mock_satchecker.solar_azimuth_deg = 180.0
     mocker.patch("repository.tasks.add_additional_data", return_value=mock_satchecker)
 
-    obs_time = timezone.datetime(2024, 1, 1, 0, 0, 0, tzinfo=dt_timezone.utc)
+    obs_time = timezone.datetime(2024, 1, 1, 0, 0, 0, tzinfo=UTC)
 
     # Completed, with accepted observation
     observations_data = [
@@ -459,7 +459,7 @@ def test_process_upload_api_magnitude_task(mocker):
     mock_satchecker.solar_azimuth_deg = 180.0
     mocker.patch("repository.tasks.add_additional_data", return_value=mock_satchecker)
 
-    obs_time = timezone.datetime(2024, 1, 1, 0, 0, 0, tzinfo=dt_timezone.utc)
+    obs_time = timezone.datetime(2024, 1, 1, 0, 0, 0, tzinfo=UTC)
 
     # Completed, with accepted observation
     observations_data = [
@@ -554,7 +554,7 @@ def test_process_upload_api_progress_task(mocker):
     mocker.patch("repository.tasks.send_confirmation_email")
     mocker.patch.object(process_upload_api, "update_state")
 
-    obs_time = timezone.datetime(2024, 1, 1, 0, 0, 0, tzinfo=dt_timezone.utc)
+    obs_time = timezone.datetime(2024, 1, 1, 0, 0, 0, tzinfo=UTC)
 
     # Mock the SatChecker response
     mock_satchecker = mocker.Mock()
@@ -575,7 +575,7 @@ def test_process_upload_api_progress_task(mocker):
     mock_satchecker.solar_azimuth_deg = 180.0
     mocker.patch("repository.tasks.add_additional_data", return_value=mock_satchecker)
 
-    obs_time = timezone.datetime(2024, 1, 1, 0, 0, 0, tzinfo=dt_timezone.utc)
+    obs_time = timezone.datetime(2024, 1, 1, 0, 0, 0, tzinfo=UTC)
 
     single_observation = {
         "satellite_name": "TEST SAT",
@@ -715,7 +715,7 @@ def test_process_upload_api_missing_orcid_does_not_crash_batch(mocker):
         return_value=_valid_satchecker_mock(mocker),
     )
 
-    obs_time = timezone.datetime(2024, 1, 1, 0, 0, 0, tzinfo=dt_timezone.utc)
+    obs_time = timezone.datetime(2024, 1, 1, 0, 0, 0, tzinfo=UTC)
 
     observations_data = [
         # No ORCID -> empty list, which the model rejects as required.
