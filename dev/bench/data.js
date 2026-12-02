@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1794609464842,
+  "lastUpdate": 1796241114367,
   "repoUrl": "https://github.com/iausathub/score",
   "entries": {
     "Benchmark": [
@@ -1976,6 +1976,58 @@ window.BENCHMARK_DATA = {
             "unit": "iter/sec",
             "range": "stddev: 0.02390337264679995",
             "extra": "mean: 510.7896254000025 msec\nrounds: 5"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "michelle.dadighat@noirlab.edu",
+            "name": "Michelle Dadighat",
+            "username": "mdadighat"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "b52d22c7051fcaf69196e10dfad2b9209b69195e",
+          "message": "Merge pull request #140 from iausathub/develop\n\nDevelop",
+          "timestamp": "2026-12-02T11:50:25-08:00",
+          "tree_id": "70019c93ddf1286bbe504f530581f28990e79c82",
+          "url": "https://github.com/iausathub/score/commit/b52d22c7051fcaf69196e10dfad2b9209b69195e"
+        },
+        "date": 1796241114047,
+        "tool": "pytest",
+        "benches": [
+          {
+            "name": "repository/tests/test_benchmark.py::test_benchmark_satellite_query",
+            "value": 77.19864812409126,
+            "unit": "iter/sec",
+            "range": "stddev: 0.009478681197748544",
+            "extra": "mean: 12.953594710526174 msec\nrounds: 76"
+          },
+          {
+            "name": "repository/tests/test_benchmark.py::test_benchmark_view_satellite_observations",
+            "value": 286.18331632105753,
+            "unit": "iter/sec",
+            "range": "stddev: 0.0003205603314541812",
+            "extra": "mean: 3.494263791667507 msec\nrounds: 72"
+          },
+          {
+            "name": "repository/tests/test_benchmark.py::test_benchmark_api_observations",
+            "value": 0.939670273504811,
+            "unit": "iter/sec",
+            "range": "stddev: 0.37130733739627475",
+            "extra": "mean: 1.0642030808000016 sec\nrounds: 5"
+          },
+          {
+            "name": "repository/tests/test_benchmark.py::test_benchmark_api_satellite_observations",
+            "value": 0.9857673272968047,
+            "unit": "iter/sec",
+            "range": "stddev: 0.08464680752417181",
+            "extra": "mean: 1.0144381664000008 sec\nrounds: 5"
           }
         ]
       }
